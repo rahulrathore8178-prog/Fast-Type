@@ -1,0 +1,18 @@
+model GameResults {
+    id String @id @default(uuid())
+
+    userId String
+    user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+    timeTakenMs Int
+
+    mistakes Int @default(0)
+
+    isPersonalBest Boolean @default(false)
+
+    createdAt DateTime @default(now())
+
+    @@index([userId])
+    @@index([timeTakenMs])
+    @@map("game_results")
+}
