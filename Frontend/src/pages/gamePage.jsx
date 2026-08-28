@@ -212,10 +212,10 @@ function GamePage() {
   }, [isGameOver]);
 
   const timeTaken = totalSeconds - secondsLeft;
-  console.log("API URL:", apiurl);
-
+  
   const hasRecordedRef = useRef(false);
   const apiurl = import.meta.env.VITE_RENDERER_URL || import.meta.env.VITE_API_URL;
+  console.log("API URL:", apiurl);
 
   /* ---------------- user / best-time from the backend ---------------- */
   const [userId, setUserId] = useState(null);
