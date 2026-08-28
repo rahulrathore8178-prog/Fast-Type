@@ -164,10 +164,10 @@ const testWords = ["b", "c", "d", "e"]
 // --- Character pool -------------------------------------------------
 const charPool = [...alphabets, ...alphabetsLower];
 
-const TOTAL_CHARS = 4; // length of one round — tune as you like
+const TOTAL_CHARS = 20; // length of one round — tune as you like
 
 const generateTargets = (count) =>
-  Array.from({ length: count }, () => testWords[Math.floor(Math.random() * testWords.length)]);
+  Array.from({ length: count }, () => charPool[Math.floor(Math.random() * charPool.length)]);
 
 // how many seconds get docked from the clock for every wrong keystroke
 const WRONG_ANSWER_PENALTY_SECONDS = 0.5;

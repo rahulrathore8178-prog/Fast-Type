@@ -277,6 +277,10 @@ const yoga = createYoga({
         resolvers,
     }),
     context: ({ request }) => ({ request }),
+    cors: {
+        origin: ["http://localhost:5173"],
+        credentials: true,
+    },
 });
 
 Bun.serve({
