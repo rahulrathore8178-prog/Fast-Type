@@ -195,7 +195,7 @@ export default function DashboardScreen() {
     const deltaPct = Math.round(((latest - first) / first) * 100);
     const isUp = deltaPct >= 0;
     const PremiumDot = makePremiumDot(data.length);
-    const apiurl = import.meta.env.VITE_API_URL ?? import.meta.env.API_URL;
+    const apiurl = import.meta.env.VITE_API_URL ?? import.meta.env.RENDERER_URL;
 
     const client = axios.create({
         baseURL: apiurl,
@@ -220,7 +220,7 @@ export default function DashboardScreen() {
     }
 `;
 
-        const { data } = await client.post("", { query: ME_QUERY });
+        const { data } = await client.post("/graphql", { query: ME_QUERY });
 
         if (data.errors) throw new Error(data.errors[0].message);
         console.log("data all", data);
@@ -241,7 +241,7 @@ export default function DashboardScreen() {
     }
 `;
 
-        const { data } = await client.post("", { query: ALL_USERS_QUERY });
+        const { data } = await client.post("/graphql", { query: ALL_USERS_QUERY });
 
         if (data.errors) throw new Error(data.errors[0].message);
         console.log("data all users", data);

@@ -214,7 +214,7 @@ function GamePage() {
   const timeTaken = totalSeconds - secondsLeft;
 
   const hasRecordedRef = useRef(false);
-  const apiurl = import.meta.env.VITE_API_URL ?? import.meta.env.API_URL;
+  const apiurl = import.meta.env.VITE_API_URL ?? import.meta.env.RENDERER_URL;
 
   /* ---------------- user / best-time from the backend ---------------- */
   const [userId, setUserId] = useState(null);
@@ -248,7 +248,7 @@ function GamePage() {
         }
     `;
 
-    const { data } = await client.post("", { query: ME_QUERY });
+    const { data } = await client.post("/graphql", { query: ME_QUERY });
 
     if (data.errors) throw new Error(data.errors[0].message);
     return data.data.me;

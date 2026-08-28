@@ -71,7 +71,8 @@ function KeyboardMark() {
 // render (your previous version rebuilt this — and re-registered the
 // interceptor — on every single render).
 
-const apiurl = import.meta.env.VITE_API_URL ?? import.meta.env.API_URL;
+const apiurl = import.meta.env.VITE_API_URL || import.meta.env.RENDERER_URL
+console.log("API URL:", apiurl);
 
 const client = axios.create({
     baseURL: apiurl,
@@ -197,7 +198,7 @@ export default function Login({ onLogin, onClose }) {
         }
     `;
 
-        const { data } = await client.post("", {
+        const { data } = await client.post("/graphql", {
             query: SIGNUP_MUTATION,
             variables: { email, username, password },
         });
@@ -224,7 +225,7 @@ export default function Login({ onLogin, onClose }) {
         }
     `;
 
-        const { data } = await client.post("", {
+        const { data } = await client.post("/graphql", {
             query: LOGIN_MUTATION,
             variables: { email, password }, // must match $email — not emailOrUsername
         });
