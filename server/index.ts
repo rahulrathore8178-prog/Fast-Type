@@ -278,7 +278,7 @@ const yoga = createYoga({
     }),
     context: ({ request }) => ({ request }),
     cors: {
-        origin: ["http://localhost:5173"],
+        origin: ["http://localhost:5173", 'https://fast-type-azi7.vercel.app'],
         credentials: true,
     },
 });
