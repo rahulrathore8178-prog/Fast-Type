@@ -71,8 +71,10 @@ function KeyboardMark() {
 // render (your previous version rebuilt this — and re-registered the
 // interceptor — on every single render).
 
-const apiurl = import.meta.env.VITE_API_URL || import.meta.env.RENDERER_URL
+const apiurl = import.meta.env.VITE_RENDERER_URL || import.meta.env.VITE_API_URL;
 console.log("API URL:", apiurl);
+console.log("VITE_API_URL:", import.meta.env.VITE_API_URL);
+console.log("RENDERER_URL:", import.meta.env.VITE_RENDERER_URL);
 
 const client = axios.create({
     baseURL: apiurl,

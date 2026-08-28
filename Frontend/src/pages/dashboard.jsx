@@ -195,7 +195,7 @@ export default function DashboardScreen() {
     const deltaPct = Math.round(((latest - first) / first) * 100);
     const isUp = deltaPct >= 0;
     const PremiumDot = makePremiumDot(data.length);
-    const apiurl = import.meta.env.VITE_API_URL ?? import.meta.env.RENDERER_URL;
+    const apiurl = import.meta.env.VITE_RENDERER_URL || import.meta.env.VITE_API_URL;
 
     const client = axios.create({
         baseURL: apiurl,
